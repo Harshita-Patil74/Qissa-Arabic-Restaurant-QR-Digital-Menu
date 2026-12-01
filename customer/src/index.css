@@ -1,0 +1,651 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700;400i;700i&family=Raleway:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Qissa Arabic Restaurant - Global Design Tokens
+   ========================================================================== */
+:root {
+  /* Core Backgrounds */
+  --bg: #171311;
+  --bg-section: #322c29;
+  --bg-footer: #2d181a;
+  --bg-pattern: #211a14;
+  --bg-card: #171311;
+  --bg-card-hover: #1d1815;
+
+  /* Borders */
+  --border: #3d3629;
+  --border-light: rgba(241, 237, 228, 0.15);
+
+  /* Typography */
+  --text-heading: #f1ede4;
+  --text-body: #a89e8a;
+  --text-body-bright: #c9bfa9;
+  --text-card: #8f8675;
+  --text-small: #8f8675;
+  --text-muted: #6b655d;
+
+  /* Gold Accent */
+  --gold: #d99d26;
+  --gold-grad: linear-gradient(90deg, #ac8028 0%, #d89d26 50%, #af8228 100%);
+  --gold-grad-hover: linear-gradient(90deg, #b8882c 0%, #e0a52a 55%, #b8882c 100%);
+  --on-gold: #171311;
+
+  /* Dietary Indicators */
+  --veg: #16a34a;
+  --veg-grad: linear-gradient(135deg, #15803d 0%, #16a34a 50%, #15803d 100%);
+  --non-veg: #e11d48;
+  --non-veg-grad: linear-gradient(135deg, #be123c 0%, #e11d48 50%, #be123c 100%);
+
+  /* Status Colors */
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+
+  /* Glow */
+  --glow: 0 0 80px rgba(217, 157, 38, 0.28), 0 20px 60px rgba(0, 0, 0, 0.5);
+  --glow-sm: 0 0 40px rgba(217, 157, 38, 0.2), 0 10px 30px rgba(0, 0, 0, 0.3);
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--border);
+  --shadow-card-hover: 0 12px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--gold);
+
+  /* Z-indices */
+  --z-header: 50;
+  --z-sticky-nav: 40;
+  --z-modal: 60;
+  --z-toast: 70;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+
+  /* Hero text animation timing */
+  --text-in-ms: 1000ms;
+  --text-out-ms: 500ms;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Hero interval */
+  --hero-interval: 60000ms;
+}
+
+/* Container - single level for menu page */
+.qs-container {
+  width: 100%;
+  max-width: 1840px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 56px);
+}
+
+/* Marquee announcement strip */
+.qs-marquee {
+  overflow: hidden;
+  background: linear-gradient(90deg, #ac8028 0%, #d89d26 50%, #af8028 100%);
+  color: #171311;
+  height: 48px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.qs-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: qs-marquee var(--marquee-seconds, 45s) linear infinite;
+}
+.qs-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  padding-right: 56px;
+  min-width: 100%;
+  flex: 0 0 auto;
+}
+@media (max-width: 639px) {
+  .qs-marquee__group {
+    gap: 24px;
+    padding-right: 24px;
+  }
+}
+@keyframes qs-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.qs-marquee:hover .qs-marquee__track,
+.qs-marquee:focus-within .qs-marquee__track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qs-marquee__track {
+    animation: none;
+    transform: translateX(0);
+  }
+}
+
+/* Footer zone - scoped text colour variables */
+.qs-footer-zone {
+  --f-heading: #f1ede4;
+  --f-body: #a89e8a;
+  --f-small: #8f8675;
+  --f-gold: #d99d26;
+  color: var(--f-body);
+}
+
+/* Page background pattern - plus sign tile */
+.bg-pattern {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0v40M0 20h40' stroke='%23211a14' stroke-width='1' stroke-linecap='square'/%3E%3C/svg%3E");
+}
+
+/* Section background utility */
+.bg-section {
+  background-color: var(--bg-section);
+}
+
+/* Footer background utility */
+.bg-footer {
+  background-color: var(--bg-footer);
+}
+
+/* Card background utility */
+.bg-card {
+  background-color: var(--bg-card);
+}
+
+/* Gold gradient text */
+.text-gold-gradient {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gold gradient background */
+.bg-gold-gradient {
+  background: var(--gold-grad);
+}
+
+/* Veg gradient background */
+.bg-veg-gradient {
+  background: var(--veg-grad);
+}
+
+/* Non-Veg gradient background */
+.bg-non-veg-gradient {
+  background: var(--non-veg-grad);
+}
+
+/* Gold gradient button */
+.btn-primary {
+  background: var(--gold-grad);
+  color: var(--on-gold);
+  font-weight: 700;
+  transition: background var(--transition-normal), transform var(--transition-fast), box-shadow var(--transition-normal);
+}
+.btn-primary:hover {
+  background: var(--gold-grad-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--glow-sm);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Outline button */
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-weight: 600;
+  transition: background var(--transition-normal), color var(--transition-normal), box-shadow var(--transition-normal);
+}
+.btn-outline:hover {
+  background: var(--gold);
+  color: var(--on-gold);
+  box-shadow: var(--glow-sm);
+}
+
+/* Card with glow */
+.card-glow {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition-normal), border-color var(--transition-normal), transform var(--transition-fast);
+}
+.card-glow:hover {
+  border-color: var(--gold);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-4px);
+}
+
+/* Circular image with gold glow */
+.circular-glow {
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: var(--glow);
+}
+
+/* Ken Burns slow zoom animation - scale from 1.02 to 1.12 over 7s */
+@keyframes qs-ken-burns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+/* Floating animation */
+@keyframes qs-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Diagonal shine sweep */
+@keyframes qs-shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Progress bar fill for active dot */
+@keyframes qs-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Fade up animation for story rows */
+@keyframes qs-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scale in animation for checkmarks */
+@keyframes qs-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scaleIn {
+  animation: qs-scale-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .qs-ken-burns,
+  .qs-float,
+  .qs-shine,
+  .qs-progress,
+  .animate-scaleIn,
+  [style*="qs-ken-burns"] {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* Hero slide Ken Burns - applied via inline style animation property */
+.qs-hero-slides > div[style*="qs-ken-burns"] {
+  animation-name: qs-ken-burns;
+  animation-duration: 7000ms;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+/* Smooth font loading */
+@font-face {
+  font-family: 'Playfair Display';
+  font-display: swap;
+  src: local('Playfair Display');
+}
+
+@font-face {
+  font-family: 'Raleway';
+  font-display: swap;
+  src: local('Raleway');
+}
+
+@font-face {
+  font-family: 'Great Vibes';
+  font-display: swap;
+  src: local('Great Vibes');
+}
+
+/* Phase 6: Modal entrance animations */
+@keyframes qissa-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes qissa-slide-up {
+  from { opacity: 0; transform: translateY(40px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+
+@keyframes qissa-slide-down {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes qissa-zoom-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+
+.animate-fade-in {
+  animation: qissa-fade-in 0.25s ease both;
+}
+
+.animate-slide-up {
+  animation: qissa-slide-up 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-down {
+  animation: qissa-slide-down 0.3s ease both;
+}
+
+.animate-zoom-in {
+  animation: qissa-zoom-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Phase 7: Section reveal delay utilities */
+.delay-75  { animation-delay:  75ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-450 { animation-delay: 450ms; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-pattern);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+  opacity: 0.8;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Focus visible styles */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Selection colors */
+::selection {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+/* Story dish image slow rotation inside its circular frame */
+.story-img {
+  animation: qs-spin 40s linear infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.story-wrap:hover .story-img {
+  animation-play-state: paused;
+}
+@keyframes qs-spin {
+  from { transform: rotate(0deg) scale(1.12); }
+  to   { transform: rotate(360deg) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-img {
+    animation: none;
+  }
+}
+
+/* Global base text color */
+body {
+  color: var(--text-body);
+  background-color: var(--bg);
+}
+
+/* ============================================================================
+   Hero text slider – Revolution Slider style masked animations
+   ============================================================================ */
+
+/* Mask wrapper – hides overflow so inner text slides in/out */
+.qs-layer {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Base inner text element */
+.qs-text-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ENTER animations – staggered */
+.qs-text-enter.qs-script-inner {
+  animation: qs-script-in var(--text-in-ms) cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  opacity: 0;
+}
+.qs-text-enter.qs-title-inner {
+  animation: qs-title-in var(--text-in-ms) cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  opacity: 0;
+}
+.qs-text-enter.qs-sub-inner {
+  animation: qs-sub-in var(--text-in-ms) cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  opacity: 0;
+}
+.qs-text-enter.qs-actions-inner {
+  animation: qs-actions-in var(--text-in-ms) cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  opacity: 0;
+}
+
+/* EXIT animations – all slide up together */
+.qs-text-exit.qs-script-inner,
+.qs-text-exit.qs-title-inner,
+.qs-text-exit.qs-sub-inner,
+.qs-text-exit.qs-actions-inner {
+  animation: qs-text-out var(--text-out-ms) cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  opacity: 0;
+}
+
+/* Individual enter keyframes */
+@keyframes qs-script-in {
+  from { transform: translateX(105%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+@keyframes qs-title-in {
+  from { transform: translateY(105%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes qs-sub-in {
+  from { transform: translateX(-105%); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+@keyframes qs-actions-in {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* Exit keyframe */
+@keyframes qs-text-out {
+  from { transform: translateY(0); opacity: 1; }
+  to   { transform: translateY(-105%); opacity: 0; }
+}
+
+/* Reduced motion – no transform animation, just fade */
+@media (prefers-reduced-motion: reduce) {
+  .qs-text-inner {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero dot progress fill animation */
+.qs-dot-fill-animate {
+  animation: qs-dot-fill var(--hero-interval) linear forwards;
+}
+
+@keyframes qs-dot-fill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  max-width: 100%;
+  width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+
+.qs-header-fixed {
+  width: 100%;
+  max-width: 100vw;
+}
+
+@media (max-width: 639px) {
+  .qs-container {
+    padding-inline: 16px;
+  }
+  .qs-marquee {
+    height: 36px;
+  }
+  .qs-marquee__track {
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Section offset for fixed header */
+#story, #menu, #gallery, #contact, #reserve {
+  scroll-margin-top: 100px;
+}
+
+/* ============================================================================
+   Mobile utilities
+   ============================================================================ */
+
+/* Safe area insets for notched phones */
+.qs-safe-area-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+.qs-safe-area-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.qs-safe-area-left {
+  padding-left: max(1rem, env(safe-area-inset-left));
+}
+.qs-safe-area-right {
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/* Use dvh for mobile viewport */
+.qs-dvh {
+  min-height: 100dvh;
+}
+
+/* Minimum touch target */
+.tap-target {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Prevent horizontal scroll */
+.qs-no-overflow-x {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Mobile hero: reduce height */
+@media (max-width: 639px) {
+  .qs-mobile-hero-height {
+    height: 78svh !important;
+    min-height: 420px !important;
+  }
+}
+
+/* Smaller announcement text on mobile */
+@media (max-width: 639px) {
+  .qs-marquee {
+    height: 40px;
+    font-size: 13px;
+  }
+}
+
+/* Ensure all tap targets are at least 44px */
+button, a[role="button"], [role="button"] {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@media (max-width: 1023px) {
+  #story, #menu, #gallery, #contact, #reserve {
+    scroll-margin-top: 84px;
+  }
+}

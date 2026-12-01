@@ -1,0 +1,308 @@
+/* ============================================================================
+   Qissa Menu Card - Scoped CSS for FoodGrid cards
+   Matches Guest Favourites card exactly
+   ============================================================================ */
+
+.qs-menu-card {
+  /* Card base - matches Guest Favourites */
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 160, 23, 0.15);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.qs-menu-card:hover {
+  border-color: rgba(212, 160, 23, 0.7);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Image area - rectangular, same aspect as Guest Favourites */
+.qs-menu-card .qs-menu-image {
+  aspect-ratio: 16 / 11;           /* ~1.45:1 */
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-pattern);
+  flex-shrink: 0;
+}
+.qs-menu-card .qs-menu-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.qs-menu-card:hover .qs-menu-image img {
+  transform: scale(1.05);
+}
+
+/* Veg/Non-Veg dot - top-left of image */
+.qs-menu-card .qs-menu-dietary {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  color: var(--text-heading);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.qs-menu-card .qs-menu-dietary .qs-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Wishlist heart - top-right of image */
+.qs-menu-card .qs-menu-favorite {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+  color: var(--text-small);
+}
+.qs-menu-card .qs-menu-favorite:hover {
+  color: var(--non-veg);
+  transform: scale(1.1);
+}
+.qs-menu-card .qs-menu-favorite svg {
+  width: 20px;
+  height: 20px;
+}
+.qs-menu-card .qs-menu-favorite svg.filled {
+  fill: var(--non-veg);
+  stroke: var(--non-veg);
+}
+
+/* Rating pill - bottom-left of image */
+.qs-menu-card .qs-menu-rating {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  overflow: visible;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.qs-menu-card .qs-menu-rating svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.qs-menu-card .qs-menu-rating .qs-rating-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1512;
+  line-height: 1;
+}
+.qs-menu-card .qs-menu-rating .qs-rating-count {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b6b6b;
+  opacity: 1;
+  line-height: 1;
+}
+
+/* New badge when no ratings */
+.qs-menu-card .qs-menu-rating--new .qs-rating-value {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1a1512;
+}
+
+/* Unavailable overlay */
+.qs-menu-card .qs-menu-unavailable {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+.qs-menu-card .qs-menu-unavailable span {
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--non-veg);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Card content - flex column with flex:1 for equal height */
+.qs-menu-card .qs-menu-content {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Title - matches Guest Favourites: text-base (16px) */
+.qs-menu-card .qs-menu-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;                 /* text-base */
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 4px;              /* mt-1 equivalent */
+}
+
+/* Description - matches Guest Favourites: text-xs (12px) */
+.qs-menu-card .qs-menu-description {
+  font-size: 12px;                 /* text-xs */
+  color: var(--text-body);
+  line-height: 1.4;                /* leading-snug */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Footer row - price + plus button */
+.qs-menu-card .qs-menu-footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+/* Price - matches Guest Favourites: text-lg (18px) */
+.qs-menu-card .qs-menu-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;                 /* text-lg */
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Plus button */
+.qs-menu-card .qs-menu-plus {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gold-grad);
+  color: var(--on-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(212, 160, 23, 0.3);
+  transition: all 0.2s ease;
+}
+.qs-menu-card .qs-menu-plus:hover {
+  background: var(--gold-grad-hover);
+  transform: scale(1.05);
+}
+.qs-menu-card .qs-menu-plus:active {
+  transform: scale(0.95);
+}
+.qs-menu-card .qs-menu-plus svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Scroll reveal - handled by ScrollReveal inline styles on wrapper */
+
+/* Mobile-specific adjustments for menu cards */
+@media (max-width: 639px) {
+  .qs-menu-card {
+    border-radius: 16px;
+  }
+  .qs-menu-card .qs-menu-image {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .qs-menu-card .qs-menu-content {
+    padding: 12px;
+  }
+  .qs-menu-card .qs-menu-title {
+    font-size: 14px;
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+  .qs-menu-card .qs-menu-description {
+    font-size: 11px;
+    line-height: 1.35;
+    -webkit-line-clamp: 2;
+  }
+  .qs-menu-card .qs-menu-footer {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+  .qs-menu-card .qs-menu-price {
+    font-size: 16px;
+  }
+  .qs-menu-card .qs-menu-plus {
+    width: 44px;
+    height: 44px;
+  }
+  .qs-menu-card .qs-menu-plus svg {
+    width: 16px;
+    height: 16px;
+  }
+  /* Ensure card text never overflows on small screens */
+  .qs-menu-card .qs-menu-title {
+    white-space: normal;
+  }
+  .qs-menu-card .qs-menu-description {
+    white-space: normal;
+  }
+}
+
+/* Larger mobile / small tablet */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .qs-menu-card .qs-menu-image {
+    aspect-ratio: 16 / 11;
+  }
+  .qs-menu-card .qs-menu-title {
+    font-size: 15px;
+  }
+  .qs-menu-card .qs-menu-description {
+    font-size: 11px;
+    line-height: 1.4;
+    -webkit-line-clamp: 2;
+  }
+}

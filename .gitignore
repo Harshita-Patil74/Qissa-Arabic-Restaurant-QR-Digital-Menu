@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Production builds
+dist/
+*/dist/
+build/
+*/build/
+.next/
+*.tsbuildinfo
+
+# MongoDB local database
+backend/data/db/
+backend/data/
+
+# Environment files (all .env files ignored; .env.example is intentionally allowed)
+.env
+.env.local
+.env.*.local
+*.env
+.env.*
+!.env.example
+backend/.env
+customer/.env
+admin/.env
+
+# Logs and debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+lerna-debug.log*
+
+# Cache and temporary files
+.cache/
+.turbo/
+.vite/
+.eslintcache
+coverage/
+.nyc_output/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Local uploads (user-generated content)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.code-workspace
+
+# Misc
+.env.backup
+.env.prod
