@@ -8,9 +8,9 @@ const __dirname = path.dirname(__filename);
 // Look for .env in backend directory, or root
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
-const PRODUCTION_CUSTOMER_URL = 'https://qissa-arabic-restaurant.vercel.app';
-const PRODUCTION_ADMIN_URL = 'https://qissa-admin-dashboard.vercel.app';
-const PRODUCTION_BACKEND_URL = 'https://qissa-backend.onrender.com';
+const PRODUCTION_CUSTOMER_URL = 'https://qissa-customer.vercel.app';
+const PRODUCTION_ADMIN_URL = 'https://qissa-admin-nu.vercel.app';
+const PRODUCTION_BACKEND_URL = 'https://qissa-backend-mpo2.onrender.com';
 
 export const ENV = {
   PORT: process.env.PORT || 5000,
