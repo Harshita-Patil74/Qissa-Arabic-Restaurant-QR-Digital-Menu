@@ -323,7 +323,7 @@ export const MenuManagementPage = () => {
       {/* Dishes Table / Mobile Cards */}
       <div className="bg-white rounded-3xl border border-[#E9E3DC] overflow-hidden shadow-sm">
         {/* Desktop table */}
-        <div className="lg:block hidden overflow-x-auto">
+            <div className="hidden lg:block overflow-x-auto">
           <table className="w-full text-left text-xs text-[#252321]">
             <thead className="bg-[#F8F5F1] border-b border-[#E9E3DC] text-[#77716C] font-bold uppercase tracking-wider text-[10px]">
               <tr>
@@ -439,7 +439,7 @@ export const MenuManagementPage = () => {
         </div>
 
         {/* Mobile stacked cards */}
-        <div className="hidden lg:flex lg:flex-col lg:gap-3 p-3">
+        <div className="flex flex-col gap-3 p-3 lg:hidden">
           {filteredItems.map((item) => (
             <div key={item._id} className="border border-[#E9E3DC] rounded-2xl p-4 bg-[#F8F5F1]/30">
               <div className="flex items-start justify-between gap-3 mb-3">

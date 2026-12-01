@@ -275,7 +275,14 @@ router.get('/menu', protectAdmin, async (req, res, next) => {
       .populate('categoryId', 'name slug')
       .sort({ sortOrder: 1, name: 1 })
       .lean();
-    res.json({ success: true, count: items.length, data: items });
+    // Deduplicate by dish name to avoid duplicate entries in the admin dashboard
+    const seen = new Set();
+    const uniqueItems = items.filter((item) => {
+      if (seen.has(item.name)) return false;
+      seen.add(item.name);
+      return true;
+    });
+    res.json({ success: true, count: uniqueItems.length, data: uniqueItems });
   } catch (error) {
     next(error);
   }

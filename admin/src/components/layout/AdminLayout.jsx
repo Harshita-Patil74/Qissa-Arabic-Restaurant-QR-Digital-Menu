@@ -165,7 +165,7 @@ export const AdminLayout = () => {
 
         <div className="p-4 border-t border-[#62483F] space-y-3">
           <a
-            href={import.meta.env.VITE_PUBLIC_MENU_URL || 'https://qissa-arabic-restaurant.vercel.app'}
+            href={import.meta.env.VITE_PUBLIC_MENU_URL || 'https://qissa-customer.vercel.app'}
             target="_blank"
             rel="noreferrer"
             className="flex items-center justify-between p-3 rounded-2xl bg-[#62483F] hover:bg-[#5C4238] text-[#F47732] text-xs font-semibold border border-[#62483F] transition-colors"
@@ -290,7 +290,7 @@ export const AdminLayout = () => {
           {/* Drawer footer */}
           <div className="p-4 border-t border-[#62483F] space-y-3 shrink-0">
             <a
-              href={import.meta.env.VITE_PUBLIC_MENU_URL || 'https://qissa-arabic-restaurant.vercel.app'}
+              href={import.meta.env.VITE_PUBLIC_MENU_URL || 'https://qissa-customer.vercel.app'}
               target="_blank"
               rel="noreferrer"
               className="flex items-center justify-between p-3.5 rounded-2xl bg-[#62483F] hover:bg-[#5C4238] text-[#F47732] text-xs font-semibold border border-[#62483F] transition-colors min-h-[48px]"

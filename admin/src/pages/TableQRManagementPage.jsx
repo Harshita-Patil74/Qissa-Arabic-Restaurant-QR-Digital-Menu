@@ -39,7 +39,7 @@ export const TableQRManagementPage = () => {
     if (!table) return '';
     if (table.qrCodeUrl) return table.qrCodeUrl;
     const customerDomain =
-      import.meta.env.VITE_PUBLIC_MENU_URL || 'https://qissa-arabic-restaurant.vercel.app';
+      import.meta.env.VITE_PUBLIC_MENU_URL || 'https://qissa-customer.vercel.app';
     return `${customerDomain.replace(/\/$/, '')}/menu/${table.qrToken}`;
   };
 
@@ -79,7 +79,7 @@ export const TableQRManagementPage = () => {
   const handleSyncAll = async () => {
     if (
       !window.confirm(
-        'Update all table QR codes to point to the live public customer menu (https://qissa-arabic-restaurant.vercel.app)? All existing table tokens and history will be preserved.'
+        'Update all table QR codes to point to the live public customer menu (https://qissa-customer.vercel.app)? All existing table tokens and history will be preserved.'
       )
     ) {
       return;
@@ -192,7 +192,7 @@ export const TableQRManagementPage = () => {
             <Globe className="w-3.5 h-3.5 text-emerald-600" />
             <span>Public Menu Destination:</span>
             <span className="font-mono text-emerald-700 font-bold">
-              https://qissa-arabic-restaurant.vercel.app
+              https://qissa-customer.vercel.app
             </span>
           </p>
         </div>
