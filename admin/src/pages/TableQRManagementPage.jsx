@@ -352,7 +352,10 @@ export const TableQRManagementPage = () => {
                   min="1"
                   max="30"
                   value={newCapacity}
-                  onChange={(e) => setNewCapacity(parseInt(e.target.value, 10))}
+                  onChange={(e) => {
+                    const val = parseInt(e.target.value, 10);
+                    setNewCapacity(Number.isNaN(val) ? 4 : val);
+                  }}
                   className="w-full p-2.5 bg-[#F8F5F1] border rounded-xl"
                 />
               </div>
