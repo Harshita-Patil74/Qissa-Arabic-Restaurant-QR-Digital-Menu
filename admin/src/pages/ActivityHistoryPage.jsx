@@ -561,7 +561,7 @@ const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkat
           ) : (
             <>
               {/* Desktop table */}
-              <div className="lg:block hidden overflow-x-auto">
+              <div className="hidden lg:block overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead className="bg-[#F8F5F1] border-b border-[#E9E3DC] text-[#77716C] uppercase text-[10px] font-bold">
                     <tr>
@@ -632,7 +632,7 @@ const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkat
               </div>
 
               {/* Mobile stacked cards */}
-              <div className="hidden lg:flex lg:flex-col lg:gap-3 p-3">
+              <div className="flex flex-col gap-3 p-3 lg:hidden">
                 {activities.map((activity) => {
                   const statusCfg = STATUS_CONFIG[activity.status];
                   const modColor = MODULE_COLORS[activity.module];
